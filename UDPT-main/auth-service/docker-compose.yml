@@ -1,0 +1,32 @@
+services:
+  main-db:
+    image: postgres:15
+    container_name: main-db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: huy15102004
+      POSTGRES_DB: main-db
+    ports:
+      - "5432:5432"
+    volumes:
+      - main_db_data:/var/lib/postgresql/data
+
+  auth-service-1:
+    build: .
+    container_name: auth-service-1
+    ports:
+      - "3000:3000"
+    depends_on:
+      - main-db
+
+  auth-service-2:
+    build: .
+    container_name: auth-service-2
+    ports:
+      - "3002:3002"
+    depends_on:
+      - main-db
+
+volumes:
+  main_db_data:
