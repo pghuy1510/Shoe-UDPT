@@ -189,8 +189,6 @@ const createCartOnBackend = async (userId) => {
   return await response.json(); // giả sử BE trả { id: xx, user_id: yy }
 };
 
-
-
 // Lấy thông tin giỏ hàng
 const getCartOnBackend = async (cartId) => {
   console.log(`Fetching cart ${cartId}...`);
@@ -204,7 +202,6 @@ const getCartOnBackend = async (cartId) => {
   const data = await response.json();
   return data;
 };
-
 
 // Thêm hoặc cập nhật sản phẩm vào giỏ hàng
 const addItemToCartOnBackend = async (cartId, item) => {
@@ -230,7 +227,6 @@ const addItemToCartOnBackend = async (cartId, item) => {
   return await response.json();
 };
 
-
 // Cập nhật số lượng/giá của một sản phẩm trong giỏ hàng
 const updateCartItemOnBackend = async (cartId, productId, quantity, price) => {
   console.log(
@@ -255,7 +251,6 @@ const updateCartItemOnBackend = async (cartId, productId, quantity, price) => {
 
   return await response.json();
 };
-
 
 // Xóa một sản phẩm khỏi giỏ hàng
 const deleteCartItemOnBackend = async (cartId, productId) => {
@@ -283,7 +278,6 @@ const deleteCartOnBackend = async (cartId) => {
   return await response.json();
 };
 
-
 // Tạo đơn hàng
 const createOrderOnBackend = async (userId, items) => {
   console.log(`Creating order for user ${userId} with items:`, items);
@@ -303,7 +297,6 @@ const createOrderOnBackend = async (userId, items) => {
 
   return await response.json();
 };
-
 
 // --- END BACKEND API FUNCTIONS ---
 
@@ -553,7 +546,7 @@ const ShoppingCartPage = ({
       const success = await onCheckout(); // Gọi hàm onCheckout từ prop
       if (success) {
         setCheckoutSuccess(true);
-        // onClearCart() sẽ được gọi trong BookStoreApp sau khi checkout thành công
+        // onClearCart() sẽ được gọi trong ShoeStoreApp sau khi checkout thành công
       } else {
         throw new Error("Thanh toán không thành công. Vui lòng thử lại.");
       }
@@ -651,7 +644,7 @@ const ShoppingCartPage = ({
   );
 };
 
-const BookStoreApp = () => {
+const ShoeStoreApp = () => {
   // Lấy thông tin người dùng từ localStorage
   const [user, setUser] = useState(null);
 
@@ -664,7 +657,7 @@ const BookStoreApp = () => {
         setUser({ ...parsedUser, role: "buyer" });
       } catch (e) {
         console.error(
-          "BookStoreApp: Failed to parse user from localStorage",
+          "ShoeStoreApp: Failed to parse user from localStorage",
           e
         );
         localStorage.removeItem("user");
@@ -716,7 +709,7 @@ const BookStoreApp = () => {
         setBooks(fetchedBooks);
         setCategories([...new Set(fetchedBooks.map((book) => book.category))]);
       } catch (error) {
-        console.error("BookStoreApp: Failed to fetch books:", error);
+        console.error("ShoeStoreApp: Failed to fetch books:", error);
         // Xử lý lỗi hiển thị cho người dùng
       } finally {
         setLoading(false);
@@ -740,17 +733,17 @@ const BookStoreApp = () => {
         let currentCartId = userCartId;
         if (!currentCartId) {
           console.log(
-            "BookStoreApp: No userCartId found, attempting to create new cart for user:",
+            "ShoeStoreApp: No userCartId found, attempting to create new cart for user:",
             user.id
           );
           try {
             const newCart = await createCartOnBackend(user.id);
             currentCartId = newCart.id;
             setUserCartId(newCart.id);
-            console.log("BookStoreApp: New cart created:", newCart.id);
+            console.log("ShoeStoreApp: New cart created:", newCart.id);
           } catch (createError) {
             console.error(
-              "BookStoreApp: Failed to create new cart:",
+              "ShoeStoreApp: Failed to create new cart:",
               createError
             );
             alert("Không thể tạo giỏ hàng mới. Vui lòng thử lại."); // Sử dụng alert để thông báo cho người dùng
@@ -760,7 +753,7 @@ const BookStoreApp = () => {
 
         try {
           console.log(
-            "BookStoreApp: Attempting to fetch cart items for cartId:",
+            "ShoeStoreApp: Attempting to fetch cart items for cartId:",
             currentCartId
           );
           const { items } = await getCartOnBackend(currentCartId);
@@ -777,20 +770,20 @@ const BookStoreApp = () => {
             .filter(Boolean);
           setCartItems(frontendItems);
         } catch (error) {
-          console.error("BookStoreApp: Failed to fetch user cart:", error);
+          console.error("ShoeStoreApp: Failed to fetch user cart:", error);
           // Nếu giỏ hàng không tồn tại trên backend (ví dụ: bị xóa thủ công), thử tạo lại
           console.log(
-            "BookStoreApp: Cart fetch failed, attempting to re-create cart for user:",
+            "ShoeStoreApp: Cart fetch failed, attempting to re-create cart for user:",
             user.id
           );
           try {
             const newCart = await createCartOnBackend(user.id);
             setUserCartId(newCart.id);
             setCartItems([]); // Giỏ hàng mới sẽ trống
-            console.log("BookStoreApp: Cart re-created:", newCart.id);
+            console.log("ShoeStoreApp: Cart re-created:", newCart.id);
           } catch (recreateError) {
             console.error(
-              "BookStoreApp: Failed to re-create cart:",
+              "ShoeStoreApp: Failed to re-create cart:",
               recreateError
             );
             alert("Không thể tải hoặc tạo giỏ hàng. Vui lòng thử lại.");
@@ -798,11 +791,11 @@ const BookStoreApp = () => {
         }
       } else if (!user) {
         // Nếu không có người dùng đăng nhập, xóa giỏ hàng
-        console.log("BookStoreApp: No user, clearing cart.");
+        console.log("ShoeStoreApp: No user, clearing cart.");
         setCartItems([]);
         setUserCartId(null);
       } else {
-        console.log("BookStoreApp: User.id is missing. User:", user);
+        console.log("ShoeStoreApp: User.id is missing. User:", user);
       }
     };
     // Chỉ fetch cart nếu books đã được tải (để tìm bookDetail) VÀ user đã có
@@ -871,7 +864,6 @@ const BookStoreApp = () => {
         }
         alert("Thêm sản phẩm vào giỏ hàng thất bại.");
       }
-
     },
     [user, userCartId, cartItems]
   );
@@ -1117,4 +1109,4 @@ const BookStoreApp = () => {
   );
 };
 
-export default BookStoreApp;
+export default ShoeStoreApp;

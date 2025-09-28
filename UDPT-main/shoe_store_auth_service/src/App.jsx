@@ -1,12 +1,17 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import AuthPage from './components/AuthPage';
-import BookStoreApp from './components/BookStoreApp'; // Import BookStoreApp
+import React from "react";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
+import AuthPage from "./components/AuthPage";
+import ShoeStoreApp from "./components/ShoeStoreApp"; // Import ShoeStoreApp
 // import DashboardPlaceholder from './components/DashboardPlaceholder'; // Không còn cần DashboardPlaceholder
 
 // Component bảo vệ Route, yêu cầu đăng nhập để truy cập
 const ProtectedRoute = ({ children }) => {
-  const user = localStorage.getItem('user'); // Lấy thông tin người dùng từ localStorage
+  const user = localStorage.getItem("user"); // Lấy thông tin người dùng từ localStorage
 
   if (!user) {
     // Nếu chưa đăng nhập, chuyển hướng về trang xác thực
@@ -29,7 +34,7 @@ function App() {
               path="/dashboard" // Giữ nguyên path /dashboard như cấu hình cũ của bạn
               element={
                 <ProtectedRoute>
-                  <BookStoreApp /> {/* Hiển thị BookStoreApp */}
+                  <ShoeStoreApp /> {/* Hiển thị ShoeStoreApp */}
                 </ProtectedRoute>
               }
             />
@@ -37,7 +42,13 @@ function App() {
             {/* Route mặc định: nếu đã đăng nhập thì vào dashboard, ngược lại vào trang xác thực */}
             <Route
               path="/"
-              element={localStorage.getItem('user') ? <Navigate to="/dashboard" /> : <Navigate to="/auth" />}
+              element={
+                localStorage.getItem("user") ? (
+                  <Navigate to="/dashboard" />
+                ) : (
+                  <Navigate to="/auth" />
+                )
+              }
             />
             {/* Bạn có thể thêm các Route khác ở đây */}
           </Routes>

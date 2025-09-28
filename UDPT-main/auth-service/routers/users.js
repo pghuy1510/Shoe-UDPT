@@ -3,6 +3,7 @@ const router = express.Router();
 const pool = require('../database');
 const bcrypt = require('bcrypt');
 
+
 // REGISTER
 router.post('/register', async (req, res) => {
   const { email, password, full_name } = req.body;

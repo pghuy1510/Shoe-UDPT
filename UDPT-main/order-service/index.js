@@ -16,6 +16,7 @@ app.use('/api/cart', cartRoutes); // Thêm dòng này
 app.use('/api/order', orderRoutes); // Thêm dòng này
 app.use('/api/stats', statsRoutes); // Thêm dòng này
 
+
 const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);

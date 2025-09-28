@@ -1,70 +1,70 @@
 // src/components/CartDisplay.jsx
 import React from 'react';
 import { useCart } from '../hooks/useCart';
-import requestWithFailover from "../services/apiClient"; 
-// function CartDisplay() {
-//   const { cart, cartLoading, cartError } = useCart();
-
-//   if (cartLoading) {
-//     return <p>Đang tải giỏ hàng...</p>;
-//   }
-
-//   if (cartError) {
-//     return <p style={{ color: 'red' }}>Lỗi tải giỏ hàng: {cartError}</p>;
-//   }
-
-//   if (!cart || !cart.id) {
-//     return <p>Bạn chưa có giỏ hàng nào.</p>;
-//   }
-
-//   const totalItems = cart.items ? cart.items.reduce((sum, item) => sum + item.quantity, 0) : 0;
-//   const totalPrice = cart.items ? cart.items.reduce((sum, item) => sum + item.price * item.quantity, 0) : 0;
 
 function CartDisplay() {
-  const [cart, setCart] = useState(null);
-  const [cartLoading, setCartLoading] = useState(true);
-  const [cartError, setCartError] = useState(null);
-
-  useEffect(() => {
-    async function fetchCart() {
-      setCartLoading(true);
-      setCartError(null);
-
-      try {
-        // Gọi order-service với failover (3001 -> 3003)
-        const data = await requestWithFailover("order", "/api/cart", {
-          method: "GET",
-        });
-        setCart(data);
-      } catch (err) {
-        console.error("❌ Lỗi khi lấy giỏ hàng:", err);
-        setCartError("Không thể kết nối tới order-service (cả 2 cổng đều lỗi)");
-      } finally {
-        setCartLoading(false);
-      }
-    }
-
-    fetchCart();
-  }, []);
+  const { cart, cartLoading, cartError } = useCart();
 
   if (cartLoading) {
     return <p>Đang tải giỏ hàng...</p>;
   }
 
   if (cartError) {
-    return <p style={{ color: "red" }}>Lỗi tải giỏ hàng: {cartError}</p>;
+    return <p style={{ color: 'red' }}>Lỗi tải giỏ hàng: {cartError}</p>;
   }
 
   if (!cart || !cart.id) {
     return <p>Bạn chưa có giỏ hàng nào.</p>;
   }
 
-  const totalItems = cart.items
-    ? cart.items.reduce((sum, item) => sum + item.quantity, 0)
-    : 0;
-  const totalPrice = cart.items
-    ? cart.items.reduce((sum, item) => sum + item.price * item.quantity, 0)
-    : 0;
+  const totalItems = cart.items ? cart.items.reduce((sum, item) => sum + item.quantity, 0) : 0;
+  const totalPrice = cart.items ? cart.items.reduce((sum, item) => sum + item.price * item.quantity, 0) : 0;
+
+// function CartDisplay() {
+//   const [cart, setCart] = useState(null);
+//   const [cartLoading, setCartLoading] = useState(true);
+//   const [cartError, setCartError] = useState(null);
+
+//   useEffect(() => {
+//     async function fetchCart() {
+//       setCartLoading(true);
+//       setCartError(null);
+
+//       try {
+//         // Gọi order-service với failover (3001 -> 3003)
+//         const data = await requestWithFailover("order", "/api/cart", {
+//           method: "GET",
+//         });
+//         setCart(data);
+//       } catch (err) {
+//         console.error("❌ Lỗi khi lấy giỏ hàng:", err);
+//         setCartError("Không thể kết nối tới order-service (cả 2 cổng đều lỗi)");
+//       } finally {
+//         setCartLoading(false);
+//       }
+//     }
+
+//     fetchCart();
+//   }, []);
+
+//   if (cartLoading) {
+//     return <p>Đang tải giỏ hàng...</p>;
+//   }
+
+//   if (cartError) {
+//     return <p style={{ color: "red" }}>Lỗi tải giỏ hàng: {cartError}</p>;
+//   }
+
+//   if (!cart || !cart.id) {
+//     return <p>Bạn chưa có giỏ hàng nào.</p>;
+//   }
+
+//   const totalItems = cart.items
+//     ? cart.items.reduce((sum, item) => sum + item.quantity, 0)
+//     : 0;
+//   const totalPrice = cart.items
+//     ? cart.items.reduce((sum, item) => sum + item.price * item.quantity, 0)
+//     : 0;
   return (
     <div
       className="cart-display-container"
